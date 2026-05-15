@@ -192,3 +192,4 @@ The SafeMedAI platform is now fully operational as an enterprise-grade pharmacov
 
 **SafeMedAI** - *Advancing Patient Safety through Intelligent Surveillance*
 # safemedia
+# safemedia
