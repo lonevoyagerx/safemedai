@@ -2,7 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.database.connection import Base, engine
+from app.database.connection import Base, engine, SessionLocal
+from app.database.seed import seed_database
 from app.models import alert, drug, user, doctor_report  # noqa: F401
 from app.routers.health import router as health_router
 from app.routers import auth, data, analytics, alerts, drugs, advanced, downloads, doctor_reports
@@ -26,6 +27,11 @@ app.add_middleware(
 @app.on_event("startup")
 def create_tables():
     Base.metadata.create_all(bind=engine)
+    db = SessionLocal()
+    try:
+        seed_database(db)
+    finally:
+        db.close()
 
 
 @app.get("/")
